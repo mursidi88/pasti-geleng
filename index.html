@@ -7,8 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* Mengimpor font standar dan font kaligrafi bergaya klasik/script */
-        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
         * {
             box-sizing: border-box;
@@ -17,27 +16,47 @@
         }
 
         body {
-            /* REVISI: MENGGUNAKAN SOURCE SRC IMAGE DARI URL INTERNET */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('123.png');
-            background-size: 100% auto;
-            background-position: center;
-            background-repeat: no-repeat;
-            
+            background-color: #0b111e; /* Warna dasar gelap yang serasi */
             font-family: 'Poppins', sans-serif;
-            height: 100vh;
+            min-height: 100vh;
             width: 100vw;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
         }
 
-        /* NAVIGASI TOMBOL DI POJOK KANAN ATAS */
+        /* LATAR BELAKANG KHUSUS LAPTOP/DESKTOP */
+        .bg-desktop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('123.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        /* PEMBUNGKUS UTAMA STRUKTUR HALAMAN DI HP */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* NAVIGASI TOMBOL UTAMA (Tetap di pojok kiri atas baik di laptop maupun HP) */
         .top-nav {
             position: absolute;
             top: 40px;
-            right: 40px;
+            left: 50px; /* Menetap konsisten di sebelah kiri */
             z-index: 20;
             display: flex;
             gap: 15px;
@@ -70,10 +89,10 @@
             border-color: #4338ca;
         }
 
-        /* REVISI: TEKS DIUBAH KE POJOK KIRI ATAS DENGAN GAYA FONT KALIGRAFI */
+        /* TEKS UTAMA (Di laptop berada di kiri bawah tombol) */
         .welcome-left {
             position: absolute;
-            top: 40px;
+            top: 140px;
             left: 50px;
             text-align: left;
             color: #ffffff;
@@ -84,24 +103,29 @@
         }
 
         .welcome-left h1 {
-            font-family: 'Ariel', cursive; /* Menggunakan font kaligrafi berlekuk */
-            font-size: 4.5rem; /* Ukuran diperbesar khas tulisan dekoratif */
-            font-weight: 400;
+            font-family: 'Arial', sans-serif; 
+            font-size: 4.5rem; 
+            font-weight: 700;
             line-height: 1.1;
             margin-bottom: 5px;
             color: rgb(255, 252, 252);
         }
 
         .welcome-left p {
-            font-family: 'Times Now Romans', cursive; /* Diubah ke Alex Brush agar senada dengan lekukan tulisan gambar */
+            font-family: 'Times New Roman', serif; 
             font-size: 2rem;
             font-weight: 400;
             opacity: 0.95;
             letter-spacing: 1px;
-            color:rgb(250, 247, 247);
+            color: rgb(250, 247, 247);
         }
 
-        /* BLUR OVERLAY UNTUK METODE MODAL POPUP */
+        /* BOX GAMBAR RESPONSIF UNTUK HP (Sembunyikan di Laptop) */
+        .mobile-img-box {
+            display: none;
+        }
+
+        /* BLUR OVERLAY UNTUK POPUP FORM */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -114,20 +138,18 @@
             justify-content: center;
             align-items: center;
             z-index: 100;
-            
-            /* Kondisi Awal: Disembunyikan & Transparan */
             opacity: 0;
             pointer-events: none;
             transition: all 0.5s ease-in-out;
+            padding: 20px;
         }
 
-        /* Memicu Modal Aktif (Dipanggil via JS) */
         .modal-overlay.active {
             opacity: 1;
             pointer-events: auto;
         }
 
-        /* CONTAINER UTAMA LOGIN */
+        /* CONTAINER UTAMA KOTAK FORM */
         .container {
             background-color: #ffffff;
             border-radius: 15px;
@@ -135,10 +157,8 @@
             position: relative;
             overflow: hidden;
             width: 750px;
-            max-width: 95%;
+            max-width: 100%;
             min-height: 480px;
-            
-            /* Efek animasi muncul meluncur dari atas */
             transform: translateY(-50px);
             transition: transform 0.5s ease-in-out;
         }
@@ -147,7 +167,6 @@
             transform: translateY(0);
         }
 
-        /* TOMBOL CLOSE KOTAK FORM */
         .close-btn {
             position: absolute;
             top: 15px;
@@ -165,7 +184,6 @@
             color: #ef4444;
         }
 
-        /* STRUKTUR FORM UTAMA */
         h2 { font-weight: 700; margin-bottom: 10px; color: #333; }
         h3 { font-weight: 600; color: #fff; }
         p.form-text { font-size: 13px; font-weight: 300; line-height: 18px; margin: 15px 0 25px; color: #fff; }
@@ -199,7 +217,6 @@
         .overlay-left { transform: translateX(-20%); }
         .overlay-right { right: 0; transform: translateX(0); }
 
-        /* LOGIKA ANIMASI SLIDE INTERNAL FORM */
         .container.right-panel-active .sign-in-container { transform: translateX(100%); }
         .container.right-panel-active .sign-up-container { transform: translateX(100%); opacity: 1; z-index: 5; animation: show 0.6s; }
         .container.right-panel-active .overlay-container { transform: translateX(-100%); }
@@ -209,31 +226,105 @@
 
         @keyframes show { 0%, 49.99% { opacity: 0; z-index: 1; } 50%, 100% { opacity: 1; z-index: 5; } }
 
-        /* RESPONSIVE UNTUK LAYAR SMARTPHONE */
+        /* ========================================================
+           MEDIA QUERY: STRUKTUR TATA LETAK DI LAYAR HP (RESPONSIVE)
+           ======================================================== */
         @media (max-width: 768px) {
-            .welcome-left { position: relative; top: 20px; left: 0; text-align: center; padding: 0 20px; }
-            .welcome-left h1 { font-size: 3rem; }
-            .welcome-left p { font-size: 1.5rem; }
-            .top-nav { top: auto; bottom: 20px; right: 50%; transform: translateX(50%); }
-            body { flex-direction: column; justify-content: flex-start; padding-top: 40px; }
-            .container { width: 100%; min-height: 480px; }
-            .overlay-container { display: none; }
-            .sign-in-container, .sign-up-container { width: 100%; }
-            .container.right-panel-active .sign-in-container { transform: translateX(-100%); opacity: 0; }
-            .container.right-panel-active .sign-up-container { transform: translateX(0); }
+            body { 
+                align-items: flex-start;
+                padding: 0; 
+            }
+
+            .bg-desktop {
+                display: none;
+            }
+
+            /* Navigasi Tombol Menetap Aman di Pojok Kiri Atas */
+            .top-nav { 
+                position: absolute;
+                top: 20px; 
+                left: 20px; 
+            }
+
+            /* Urutan Pertama di Bawah Tombol: Blok Teks Sambutan */
+            .welcome-left { 
+                position: relative; 
+                top: 0; 
+                left: 0; 
+                text-align: center; 
+                padding: 0 20px; 
+                margin-top: 100px; /* Jarak aman di bawah tombol login/register agar tidak bertubrukan */
+                margin-bottom: 20px;
+                width: 100%;
+            }
+            .welcome-left h1 { 
+                font-size: 2.6rem; 
+            }
+            .welcome-left p { 
+                font-size: 1.1rem; 
+            }
+
+            /* Urutan Kedua: Blok Gambar Tepat Berada di Bawah Teks */
+            .mobile-img-box {
+                display: block;
+                width: 100%;
+                padding: 0 15px;
+                margin-bottom: 30px;
+                text-align: center;
+            }
+            .mobile-img-box img {
+                width: 100%;
+                max-width: 480px;
+                height: auto;
+                border-radius: 12px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            }
+
+            .container { 
+                width: 90%; 
+                min-height: 430px; 
+                margin-bottom: 40px;
+            }
+            .overlay-container { 
+                display: none; 
+            }
+            .sign-in-container, .sign-up-container { 
+                width: 100%; 
+            }
+            form { 
+                padding: 0 20px; 
+            }
+            
+            .container.right-panel-active .sign-in-container { 
+                transform: translateX(-100%); 
+                opacity: 0; 
+            }
+            .container.right-panel-active .sign-up-container { 
+                transform: translateX(0); 
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="top-nav">
-        <button class="nav-btn" id="showLoginBtn">Masuk</button>
-        <button class="nav-btn accent" id="showRegisterBtn">Daftar</button>
-    </div>
+    <div class="bg-desktop"></div>
 
-    <div class="welcome-left" id="welcomeText">
-        <h1>MURSIDI88</h1>
-        <p>SLOT GACOR ANTI GELENG</p>
+    <div class="content-wrapper">
+
+        <div class="top-nav">
+            <button class="nav-btn" id="showLoginBtn">Masuk</button>
+            <button class="nav-btn accent" id="showRegisterBtn">Daftar</button>
+        </div>
+
+        <div class="welcome-left" id="welcomeText">
+            <h1>MURSIDI88</h1>
+            <p>NAMA GACOR ANTI GELENG</p>
+        </div>
+
+        <div class="mobile-img-box">
+            <img src="123.png" alt="Visual Banner">
+        </div>
+
     </div>
 
     <div class="modal-overlay" id="modalOverlay">
@@ -305,7 +396,6 @@
     </div>
 
     <script>
-        // Inisialisasi Elemen DOM
         const showLoginBtn = document.getElementById('showLoginBtn');
         const showRegisterBtn = document.getElementById('showRegisterBtn');
         const modalOverlay = document.getElementById('modalOverlay');
@@ -316,7 +406,6 @@
         const signInButton = document.getElementById('signIn');
         const container = document.getElementById('container');
 
-        // Buka Form Modal (Mode Login)
         showLoginBtn.addEventListener('click', () => {
             container.classList.remove("right-panel-active"); 
             modalOverlay.classList.add('active'); 
@@ -324,7 +413,6 @@
             welcomeText.style.transform = "scale(0.95)";
         });
 
-        // Buka Form Modal (Mode Register)
         showRegisterBtn.addEventListener('click', () => {
             container.classList.add("right-panel-active"); 
             modalOverlay.classList.add('active'); 
@@ -332,14 +420,12 @@
             welcomeText.style.transform = "scale(0.95)";
         });
 
-        // Tutup Form Modal (Kembali ke halaman utama bersih)
         closeBtn.addEventListener('click', () => {
             modalOverlay.classList.remove('active');
             welcomeText.style.opacity = "1"; 
             welcomeText.style.transform = "scale(1)";
         });
 
-        // Navigasi Slider Internal di dalam kotak Tengah
         signUpButton.addEventListener('click', () => {
             container.classList.add("right-panel-active");
         });
